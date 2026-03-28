@@ -274,11 +274,11 @@ struct TickerView: View {
         if consumeWarning == nil {
             if let ticker = tickers.first(where: { $0.nearlyFlashing }) {
                 consumeWarning = ticker.start
-                if NSWorkspace.shared.runningApplications.contains(where: { $0.id == youtubeID }) {
-                    Timer.scheduledTimer(withTimeInterval: 13, repeats: false, block: { _ in
-                        try! Process.run(shortcutsShellURL, arguments: ["run", "pause"], terminationHandler: nil)
-                    })
-                }
+//                if NSWorkspace.shared.runningApplications.contains(where: { $0.id == youtubeID }) {
+//                    Timer.scheduledTimer(withTimeInterval: 13, repeats: false, block: { _ in
+//                        try! Process.run(shortcutsShellURL, arguments: ["run", "pause"], terminationHandler: nil)
+//                    })
+//                }
 //                if NSWorkspace.shared.frontmostApplication?.id == youtubeID {
 //                    if let youtube = NSWorkspace.shared.frontmostApplication, youtube.id == youtubeID {
 //                        let src = CGEventSource(stateID: .hidSystemState)

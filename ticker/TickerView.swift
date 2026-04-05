@@ -664,6 +664,7 @@ enum Slot: String {
     case work = "work"
     case tend = "tend"
     case play = "play"
+    case stream = "stream"
     
     func color() -> Color {
         switch self {
@@ -671,6 +672,7 @@ enum Slot: String {
         case .work: Color(red: 0.557, green: 0.851, blue: 0.451) // #8ed973
         case .tend: Color(red: 0.427, green: 0.89, blue: 1) // #6de3ff
         case .play: Color(red: 1, green: 0.835, blue: 0.475) // #ffd579
+        case .stream: Color(red: 0.741, green: 0.514, blue: 1) // #BD83FF
         }
     }
 }

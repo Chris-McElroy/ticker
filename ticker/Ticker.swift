@@ -88,7 +88,7 @@ class Ticker {
 //        if (self as? CooldownTimer) != nil {
 //            wasNegative = time < 0
 //        } else
-        if !showTotals {
+        if !showTotals && !name.contains(".") {
             nearlyFlashing = time < 0 && time > -15
 			
             if wasNegative && time >= 0 {

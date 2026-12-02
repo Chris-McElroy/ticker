@@ -36,7 +36,7 @@ struct TickerView: View {
 //	@State var nextCheckin: Date? = nil
 	@State var activeCountdowns = 2
 //	@State var remainingPower: Int = getRemainingPower()
-    @State var consumeWarning: Date? = nil
+//    @State var consumeWarning: Date? = nil
     @State var fileCheckCount: Int = 0
     @State var currentSlot: Slot = .none
     
@@ -266,14 +266,14 @@ struct TickerView: View {
 //            }
 //            
 //        }
-		let hidingTicker = tickers.enumerated().first(where: { $0.element.flashing && !$0.element.name.contains("\\") })
-		let flashingTicker = tickers.enumerated().first(where: { $0.element.flashing && $0.element.name.contains("\\") })
-        warning = tickers.contains(where: { $0.nearlyFlashing })
+		let hidingTicker = tickers.enumerated().first(where: { $0.element.flashing && !$0.element.name.contains(".") })
+//		let flashingTicker = tickers.enumerated().first(where: { $0.element.flashing && $0.element.name.contains("\\") })
+        warning = tickers.contains(where: { $0.nearlyFlashing && !$0.name.contains(".") })
         AppTimers.updateAppTimers(with: tickers)
         
-        if consumeWarning == nil {
-            if let ticker = tickers.first(where: { $0.nearlyFlashing }) {
-                consumeWarning = ticker.start
+//        if consumeWarning == nil {
+//            if let ticker = tickers.first(where: { $0.nearlyFlashing }) {
+//                consumeWarning = ticker.start
 //                if NSWorkspace.shared.runningApplications.contains(where: { $0.id == youtubeID }) {
 //                    Timer.scheduledTimer(withTimeInterval: 13, repeats: false, block: { _ in
 //                        try! Process.run(shortcutsShellURL, arguments: ["run", "pause"], terminationHandler: nil)
@@ -286,11 +286,11 @@ struct TickerView: View {
 //                        CGEvent(keyboardEventSource: src, virtualKey: 53, keyDown: false)?.post(tap: .cghidEventTap)
 //                    }
 //                }
-            }
-        }
+//            }
+//        }
 		
 		if let hidingTicker {
-            consumeWarning = nil
+//            consumeWarning = nil
 			if !hiding {
 				if !isActive {
 					selectedTicker = hidingTicker.offset
@@ -310,23 +310,23 @@ struct TickerView: View {
 			hideWindow.close()
 		}
 		
-		if let flashingTicker {
-            consumeWarning = nil
-			if !flashing {
-				if hiding {
-					flashing = true
-					return
-				}
-				if !isActive {
-					selectedTicker = flashingTicker.offset
-					blockTime = .now.advanced(by: 1)
-					NSApplication.shared.activate(ignoringOtherApps: true)
-				}
-				flashing = true
-			}
-		} else {
-			flashing = false
-		}
+//		if let flashingTicker {
+//            consumeWarning = nil
+//			if !flashing {
+//				if hiding {
+//					flashing = true
+//					return
+//				}
+//				if !isActive {
+//					selectedTicker = flashingTicker.offset
+//					blockTime = .now.advanced(by: 1)
+//					NSApplication.shared.activate(ignoringOtherApps: true)
+//				}
+//				flashing = true
+//			}
+//		} else {
+//			flashing = false
+//		}
         
         handleWarningUpdate()
 		
